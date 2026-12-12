@@ -39,6 +39,10 @@ To develop locally without Docker:
 - [PostgreSQL 16](https://www.postgresql.org/download/) or later, accessible locally
 - Maven is not required: use the included wrapper (./mvnw)
 
+## Contributing
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before your first commit. Summary: create `feature/...` branches from `main`, follow the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) specification, and submit a Pull Request for review by another team member.
+
 ## Team Members
 
 | Name | RM | GitHub |
