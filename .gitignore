@@ -52,3 +52,6 @@ Temporary Items
 # IntelliJ IDEA
 .idea/
 *.iml
+
+# Maven
+target/
