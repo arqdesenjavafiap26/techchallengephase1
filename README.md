@@ -30,7 +30,7 @@ The project will be delivered in phases. In this phase, the focus is on the **us
 
 To run the application with Docker (recommended):
 
-- [Docker](https://docs.docker.com/get-docker/) 24 ou later
+- [Docker 24](https://docs.docker.com/get-docker/) or later
 - Docker Compose v2 (`docker compose` command)
 
 To develop locally without Docker:
