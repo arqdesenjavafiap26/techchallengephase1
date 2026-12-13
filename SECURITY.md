@@ -8,8 +8,8 @@ Security updates and vulnerability fixes will be applied to the latest developme
 
 | Version | Supported |
 |---|---|
-| Latest | :white_check_mark: |
-| Older versions | :x: |
+| Latest | Supported |
+| Older versions | Not supported |
 
 ## Reporting a Vulnerability
 
