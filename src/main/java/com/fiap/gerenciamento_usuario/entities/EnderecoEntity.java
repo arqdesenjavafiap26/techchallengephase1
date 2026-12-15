@@ -20,7 +20,7 @@ public class EnderecoEntity {
     private Long id;
 
     @Column(name = "rua")
-    private String senha;
+    private String rua;
 
     @Column(name = "numero")
     private String numero;

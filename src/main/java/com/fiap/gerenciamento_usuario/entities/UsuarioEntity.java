@@ -1,5 +1,6 @@
 package com.fiap.gerenciamento_usuario.entities;
 
+import com.fiap.gerenciamento_usuario.TipoUsuario;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -34,6 +35,9 @@ public class UsuarioEntity {
 
     @Column(name = "data_atualizacao")
     private LocalDateTime dataAtualizacao;
+
+    @Column(name = "tipo_usuario")
+    private Enum<TipoUsuario> tipoUsuarioEnum;
 
     @Column(name = "endereco")
     @OneToOne(cascade = CascadeType.ALL)
