@@ -59,13 +59,13 @@ Keep branches **short-lived**, ideally lasting from a few hours to a few days. L
 **Good examples:**
 
 ```text
-feat add user registration endpoint
-feat validate email uniqueness during registration
-fix correct street column mapping
-test cover password change with an incorrect current password
-docs document docker compose setup in readme
-chore add multi-stage build dockerfile
-refactor extract dto mapping into a mapper class
+feat: add user registration endpoint
+feat: validate email uniqueness during registration
+fix: correct street column mapping
+test: cover password change with an incorrect current password
+docs: document docker compose setup in readme
+chore: add multi-stage build dockerfile
+refactor: extract dto mapping into a mapper class
 ```
 
 ### Ideal Commit Size
