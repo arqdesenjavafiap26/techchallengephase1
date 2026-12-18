@@ -17,6 +17,7 @@ import java.time.LocalDateTime;
 @Table(name = "usuario")
 public class UsuarioEntity {
 
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
