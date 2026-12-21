@@ -12,12 +12,13 @@ import java.util.List;
 @Mapper(componentModel = "spring")
 public interface UsuarioMapper {
 
+
     UsuarioResponse paraUsuarioResponse(UsuarioEntity usuario);
 
+    List<UsuarioResponse> paraListaUsuarioResponse(List<UsuarioEntity> usuarios);
+
     @Mapping(target = "id", ignore = true)
-    UsuarioEntity paraUsuarioEntity (UsuarioRequest request);
-
-    UsuarioResponse paraResponseUsuario(UsuarioEntity usuario);
-
-    List<UsuarioResponse> paraResponseUsuario(List<UsuarioEntity> usuarios);
+    @Mapping(target = "dataAtualizacao", ignore = true)
+    @Mapping(target = "endereco", ignore = true)
+    UsuarioEntity paraUsuarioEntity(UsuarioRequest request);
 }

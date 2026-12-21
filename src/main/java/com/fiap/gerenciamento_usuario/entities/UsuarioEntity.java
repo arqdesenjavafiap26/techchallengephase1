@@ -37,12 +37,13 @@ public class UsuarioEntity {
     @Column(name = "data_atualizacao")
     private LocalDateTime dataAtualizacao;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "tipo_usuario")
-    private Enum<TipoUsuario> tipoUsuarioEnum;
+    private TipoUsuario tipoUsuarioEnum;
 
-    @Column(name = "endereco")
     @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "endereco_id", referencedColumnName = "id")
     private EnderecoEntity endereco;
 
 }
+

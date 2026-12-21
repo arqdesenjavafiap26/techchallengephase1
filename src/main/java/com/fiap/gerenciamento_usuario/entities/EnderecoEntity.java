@@ -1,6 +1,5 @@
 package com.fiap.gerenciamento_usuario.entities;
 
-
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;

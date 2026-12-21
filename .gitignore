@@ -48,3 +48,7 @@ Temporary Items
 
 # macOS temporary files
 *.icloud
+
+# password bd
+.env
+target/

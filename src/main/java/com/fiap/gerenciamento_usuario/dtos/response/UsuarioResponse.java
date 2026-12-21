@@ -8,6 +8,6 @@ public record UsuarioResponse(
         String nome,
         String email,
         String login,
-        Enum<TipoUsuario> tipoUsuarioEnum
+        TipoUsuario tipoUsuarioEnum
 ) {
 }

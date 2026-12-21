@@ -22,7 +22,7 @@ public class UsuarioService {
 
     public List<UsuarioResponse> buscaTodosUsuarios() {
 
-        return mapper.paraResponseUsuario(repository.findAll());
+        return mapper.paraListaUsuarioResponse(repository.findAll());
     }
 
     public UsuarioResponse buscaUsuarioPorEmail(String email) {
