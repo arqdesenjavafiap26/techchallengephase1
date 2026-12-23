@@ -10,9 +10,13 @@ import java.util.Optional;
 @Repository
 public interface UsuarioRepository extends JpaRepository< UsuarioEntity, Long> {
 
-    UsuarioEntity findByEmail(String email);
+   Optional<UsuarioEntity> findByEmail(String email);
 
     @Transactional
     void deleteByEmail(String email);
+
+
+    // buscando usuario pelo login
+    Optional<UsuarioEntity> findByLogin(String login);
 
 }
