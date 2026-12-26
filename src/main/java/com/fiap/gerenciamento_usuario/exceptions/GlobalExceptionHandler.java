@@ -64,7 +64,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler{
 
     @Override
     protected ResponseEntity<Object> handleHttpMessageNotReadable( HttpMessageNotReadableException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request){
-        ProblemDetail pd = problema(HttpStatus.BAD_REQUEST,"Requisição Inválida", "JSON não configurado ou valor inválido. Tipos aceitos: Cliente e ADM");
+        ProblemDetail pd = problema(HttpStatus.BAD_REQUEST,"Requisição Inválida", "JSON não configurado ou valor inválido. Tipos aceitos: CLIENTE, DONO_RESTAURANTE");
         return ResponseEntity.badRequest().body(pd);
     }
 
