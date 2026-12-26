@@ -1,12 +1,14 @@
 package com.fiap.gerenciamento_usuario.services;
-
 import com.fiap.gerenciamento_usuario.dtos.UsuarioMapper;
 import com.fiap.gerenciamento_usuario.dtos.request.LoginRequest;
 import com.fiap.gerenciamento_usuario.dtos.request.SenhaRequest;
 import com.fiap.gerenciamento_usuario.dtos.request.UsuarioRequest;
-import com.fiap.gerenciamento_usuario.dtos.response.LoginResponse;
 import com.fiap.gerenciamento_usuario.dtos.response.UsuarioResponse;
 import com.fiap.gerenciamento_usuario.entities.UsuarioEntity;
+import com.fiap.gerenciamento_usuario.exceptions.DadoDuplicadoException;
+import com.fiap.gerenciamento_usuario.exceptions.LoginInvalidoException;
+import com.fiap.gerenciamento_usuario.exceptions.SenhaInvalidaException;
+import com.fiap.gerenciamento_usuario.exceptions.UsuarioNaoEncontradoException;
 import com.fiap.gerenciamento_usuario.repositories.UsuarioRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
@@ -70,31 +72,16 @@ public class UsuarioService {
     }
 
     // metodo de verificção de usuario
-    public LoginResponse validarLogin(LoginRequest request){
+    public void validarLogin(LoginRequest request){
 
         // busco usuario pelo login
-        UsuarioEntity usuario = repository.findByLogin(request.login()).orElse(null);
+        UsuarioEntity usuario = repository.findByLogin(request.login()).orElseThrow(LoginInvalidoException::new);
 
         // faço a verificação se o login existe no banco de dados
-        if (usuario == null){
-
-            // Caso não exista retono "false" e que o login ou senha inválida para não mostrar qual está inválido
-            return new LoginResponse(false, "Login ou senha inválidos");
-
+        if (!encoder.matches(request.senha(),usuario.getSenha())){
+            throw new LoginInvalidoException();
+           
         }
-
-        // Faço a verificação se a senha e igual ao banco de dados
-        boolean senhaValida = encoder.matches(request.senha(), usuario.getSenha());
-
-        if (!senhaValida){
-
-            // Caso não for igual retono "false" e que o login ou senha inválida para não mostrar qual está inválido
-            return new LoginResponse(false, "Login ou senha inválidos");
-
-        }
-
-        // Se tudo estiver valido retorno True e uma mensagem que login foi válido
-        return new LoginResponse(true, "Login valido");
 
     }
 
