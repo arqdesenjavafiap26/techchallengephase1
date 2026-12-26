@@ -29,6 +29,14 @@ public class UsuarioService {
     @Transactional
     public UsuarioResponse salvaUsuario(UsuarioRequest request) {
 
+        if (repository.existsByEmail(request.email())){
+            throw new DadoDuplicadoException("E-mail já cadastrado");
+        }
+
+        if (repository.existsByLogin(request.login())){
+            throw new DadoDuplicadoException("Login já cadastrado");
+        }
+
         // Convertendo usuario request para uma entity
         UsuarioEntity usuario = mapper.paraUsuarioEntity(request);
 
@@ -118,6 +126,14 @@ public class UsuarioService {
         UsuarioEntity usuario = repository.findByEmail(email).orElseThrow(
                 ()-> new UsuarioNaoEncontradoException(email)
         );
+
+        if(repository.existsByEmailAndIdNot(usuarioRequest.email(), usuario.getId())){
+            throw new DadoDuplicadoException("E-mail já existe");
+        }
+
+        if(repository.existsByLoginAndIdNot(usuarioRequest.login(), usuario.getId())){
+            throw new DadoDuplicadoException("Login já existe");
+        }
 
         // atualizando usuario pelo mapper ignorando a senha e id e a data
         mapper.atualizaUsuarioEntity(usuarioRequest, usuario);
