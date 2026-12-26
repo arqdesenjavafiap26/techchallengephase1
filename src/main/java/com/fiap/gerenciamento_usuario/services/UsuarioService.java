@@ -94,12 +94,12 @@ public class UsuarioService {
         );
          // validação da senha atual
         if (!encoder.matches(senhaRequest.senhaAtual(), usuario.getSenha())) {
-            throw new IllegalArgumentException("Senha atual inválida");
+            throw new SenhaInvalidaException("Senha atual inválida");
         }
 
         // validando que as senhas não pode ser iguais
         if (encoder.matches(senhaRequest.senhaNova(), usuario.getSenha())) {
-            throw new IllegalArgumentException("A nova senha deve ser diferente da senha atual");
+            throw new SenhaInvalidaException("Senha nova precisa ser diferente da atual");
         }
 
         // caso passe tudo faça a criptografia da nova senha
