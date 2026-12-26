@@ -56,7 +56,7 @@ public class UsuarioService {
     public UsuarioResponse buscaUsuarioPorEmail(String email) {
         // metodo para buscar usuario por email caso nao encontre estoure um erro que tem que ser tratado posteriormente com conrtollerAdvice
         UsuarioEntity usuario = repository.findByEmail(email)
-                .orElseThrow(() -> new RuntimeException("Email não encontrado"));
+                .orElseThrow(() -> new UsuarioNaoEncontradoException(email));
         return mapper.paraUsuarioResponse(usuario);
 
     }
@@ -66,7 +66,7 @@ public class UsuarioService {
 
         // metodo para buscar usuario por email caso nao encontre estoure um erro que tem que ser tratado posteriormente com conrtollerAdvice
         UsuarioEntity usuario = repository.findByEmail(email)
-                .orElseThrow(() -> new RuntimeException("Email não encontrado"));
+                .orElseThrow(() -> new UsuarioNaoEncontradoException(email));
 
         repository.delete(usuario);
     }
@@ -90,7 +90,7 @@ public class UsuarioService {
 
         // metodo para buscar usuario por email caso nao encontre estoure um erro que tem que ser tratado posteriormente com conrtollerAdvice
         UsuarioEntity usuario = repository.findByEmail(email).orElseThrow(
-                ()-> new RuntimeException("Email não encontrado")
+                ()-> new UsuarioNaoEncontradoException(email)
         );
          // validação da senha atual
         if (!encoder.matches(senhaRequest.senhaAtual(), usuario.getSenha())) {
@@ -118,7 +118,7 @@ public class UsuarioService {
 
         // metodo para buscar usuario por email caso nao encontre estoure um erro que tem que ser tratado posteriormente com conrtollerAdvice
         UsuarioEntity usuario = repository.findByEmail(email).orElseThrow(
-                ()-> new RuntimeException("Email não encontrado")
+                ()-> new UsuarioNaoEncontradoException(email)
         );
 
         // atualizando usuario pelo mapper ignorando a senha e id e a data
