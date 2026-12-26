@@ -35,7 +35,7 @@ public class UsuarioController {
     @GetMapping
     public  ResponseEntity<List<UsuarioResponse>> mostrarTodosUsuario(){
 
-        return ResponseEntity.ok(service.buscaTodosUsuarios());
+        return ResponseEntity.ok(service.buscarTodosUsuarios());
     }
 
     // endppint para visualizar usuario pelo email

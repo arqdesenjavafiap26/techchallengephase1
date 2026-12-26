@@ -44,11 +44,9 @@ public class UsuarioService {
         // retornado usuario Response salvo no banco
         return mapper.paraUsuarioResponse(usuarioSalvo);
 
-
-
     }
 
-    public List<UsuarioResponse> buscaTodosUsuarios() {
+    public List<UsuarioResponse> buscarTodosUsuarios() {
 
         return mapper.paraListaUsuarioResponse(repository.findAll());
     }
