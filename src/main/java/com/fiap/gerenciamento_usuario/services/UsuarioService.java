@@ -2,6 +2,7 @@ package com.fiap.gerenciamento_usuario.services;
 import com.fiap.gerenciamento_usuario.dtos.UsuarioMapper;
 import com.fiap.gerenciamento_usuario.dtos.request.LoginRequest;
 import com.fiap.gerenciamento_usuario.dtos.request.SenhaRequest;
+import com.fiap.gerenciamento_usuario.dtos.request.UsuarioAtualizacaoRequest;
 import com.fiap.gerenciamento_usuario.dtos.request.UsuarioRequest;
 import com.fiap.gerenciamento_usuario.dtos.response.UsuarioResponse;
 import com.fiap.gerenciamento_usuario.entities.UsuarioEntity;
@@ -120,23 +121,31 @@ public class UsuarioService {
     }
 
     @Transactional
-    public UsuarioResponse atualizarUsuario (UsuarioRequest usuarioRequest, String email){
+    public UsuarioResponse atualizarUsuario (UsuarioAtualizacaoRequest usuarioRequest, String email){
 
         // metodo para buscar usuario por email caso nao encontre estoure um erro que tem que ser tratado posteriormente com conrtollerAdvice
         UsuarioEntity usuario = repository.findByEmail(email).orElseThrow(
                 ()-> new UsuarioNaoEncontradoException(email)
         );
 
-        if(repository.existsByEmailAndIdNot(usuarioRequest.email(), usuario.getId())){
+        if(usuarioRequest.email() != null && repository.existsByEmailAndIdNot(usuarioRequest.email(), usuario.getId())){
             throw new DadoDuplicadoException("E-mail já existe");
         }
 
-        if(repository.existsByLoginAndIdNot(usuarioRequest.login(), usuario.getId())){
+        if(usuarioRequest.login() != null && repository.existsByLoginAndIdNot(usuarioRequest.login(), usuario.getId())){
             throw new DadoDuplicadoException("Login já existe");
         }
 
         // atualizando usuario pelo mapper ignorando a senha e id e a data
         mapper.atualizaUsuarioEntity(usuarioRequest, usuario);
+
+        if( usuarioRequest.endereco() != null) {
+            if(usuario.getEndereco() == null) {
+                usuario.setEndereco(mapper.paraEnderecoEntity(usuarioRequest.endereco()));
+            } else {
+                mapper.atualizaEndereco(usuarioRequest.endereco(), usuario.getEndereco());
+            }  
+        }
 
         // setando a data atual depois de uma atualização
         usuario.setDataAtualizacao(LocalDateTime.now());

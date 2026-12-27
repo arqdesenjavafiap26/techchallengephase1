@@ -2,6 +2,7 @@ package com.fiap.gerenciamento_usuario.controller;
 
 import com.fiap.gerenciamento_usuario.dtos.request.LoginRequest;
 import com.fiap.gerenciamento_usuario.dtos.request.SenhaRequest;
+import com.fiap.gerenciamento_usuario.dtos.request.UsuarioAtualizacaoRequest;
 import com.fiap.gerenciamento_usuario.dtos.request.UsuarioRequest;
 import com.fiap.gerenciamento_usuario.dtos.response.UsuarioResponse;
 import com.fiap.gerenciamento_usuario.services.UsuarioService;
@@ -73,8 +74,8 @@ public class UsuarioController {
     }
 
     // endpoint para atualizar dados do usuario buscando por email
-    @PutMapping("/email/{email}")
-    public ResponseEntity<UsuarioResponse> atualizarDadosUsuarios(@RequestBody @Valid UsuarioRequest request, @PathVariable("email") String email){
+    @PatchMapping("/email/{email}")
+    public ResponseEntity<UsuarioResponse> atualizarDadosUsuarios(@RequestBody @Valid UsuarioAtualizacaoRequest request, @PathVariable("email") String email){
 
         return ResponseEntity.ok(service.atualizarUsuario(request, email));
     }
