@@ -2,6 +2,7 @@ package com.fiap.gerenciamento_usuario.dtos;
 
 
 import com.fiap.gerenciamento_usuario.dtos.request.EnderecoRequest;
+import com.fiap.gerenciamento_usuario.dtos.request.UsuarioAtualizacaoRequest;
 import com.fiap.gerenciamento_usuario.dtos.request.UsuarioRequest;
 import com.fiap.gerenciamento_usuario.dtos.response.UsuarioResponse;
 import com.fiap.gerenciamento_usuario.entities.EnderecoEntity;
@@ -38,6 +39,11 @@ public interface UsuarioMapper {
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "senha", ignore = true)
     @Mapping(target = "dataAtualizacao", ignore = true)
-    @Mapping(target = "endereco", source = "endereco")
-    void atualizaUsuarioEntity(UsuarioRequest request, @MappingTarget UsuarioEntity usuario);
+    @Mapping(target = "endereco", ignore = true)
+    void atualizaUsuarioEntity(UsuarioAtualizacaoRequest request, @MappingTarget UsuarioEntity usuario);
+
+    @Mapping(target = "id", ignore = true)
+    void  atualizaEndereco(EnderecoRequest request, @MappingTarget EnderecoEntity endereco);
+
+
 }
