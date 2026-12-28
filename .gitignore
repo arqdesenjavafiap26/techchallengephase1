@@ -49,6 +49,12 @@ Temporary Items
 # macOS temporary files
 *.icloud
 
-# password bd
-.env
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Maven
 target/
+
+# Local environment variables
+.env
