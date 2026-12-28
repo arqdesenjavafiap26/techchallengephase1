@@ -1,4 +1,5 @@
 package com.fiap.gerenciamento_usuario.entities;
+import org.hibernate.annotations.DynamicUpdate;
 
 import com.fiap.gerenciamento_usuario.TipoUsuario;
 import jakarta.persistence.*;
@@ -10,6 +11,7 @@ import lombok.Setter;
 import java.time.LocalDateTime;
 
 @Entity
+@DynamicUpdate
 @Getter
 @Setter
 @NoArgsConstructor
