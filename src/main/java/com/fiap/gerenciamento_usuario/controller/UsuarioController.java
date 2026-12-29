@@ -32,19 +32,6 @@ public class UsuarioController {
                 service.salvaUsuario(request));
     }
 
-    // endppint para visualizar todos usuarios
-    @GetMapping
-    public  ResponseEntity<List<UsuarioResponse>> mostrarTodosUsuario(){
-
-        return ResponseEntity.ok(service.buscarTodosUsuarios());
-    }
-
-    // endppint para visualizar usuario pelo email
-    @GetMapping("/email/{email}")
-    public ResponseEntity<UsuarioResponse> buscarUsuariPorEmail(@PathVariable String email){
-
-        return ResponseEntity.ok(service.buscaUsuarioPorEmail(email));
-    }
 
     // enpoin de validção de login pelo login e senha
     @PostMapping("/login")
@@ -52,15 +39,6 @@ public class UsuarioController {
 
         service.validarLogin(request);
         return  ResponseEntity.noContent().build();
-    }
-
-    // endpoint paraaeletar usuario pelo email
-    @DeleteMapping
-    public ResponseEntity<Void> apagarPorEmail(@RequestParam String email){
-
-        service.deleteByEmail(email);
-
-        return ResponseEntity.ok().build();
     }
 
 
@@ -72,6 +50,37 @@ public class UsuarioController {
 
         return ResponseEntity.ok().build();
     }
+
+
+    // endppint para visualizar todos usuarios
+    @GetMapping
+    public  ResponseEntity<List<UsuarioResponse>> mostrarTodosUsuario(){
+
+        return ResponseEntity.ok(service.buscarTodosUsuarios());
+    }
+
+    
+    // endppint para visualizar usuario pelo email
+    @GetMapping("/email/{email}")
+    public ResponseEntity<UsuarioResponse> buscarUsuariPorEmail(@PathVariable String email){
+
+        return ResponseEntity.ok(service.buscaUsuarioPorEmail(email));
+    }
+    
+    @GetMapping("/buscar")
+    public ResponseEntity<List<UsuarioResponse>> buscarPorNome(@RequestParam String nome){
+        return ResponseEntity.ok(service.buscarPorNome(nome));
+    }
+
+    // endpoint paraaeletar usuario pelo email
+    @DeleteMapping
+    public ResponseEntity<Void> apagarPorEmail(@RequestParam String email){
+
+        service.deleteByEmail(email);
+
+        return ResponseEntity.ok().build();
+    }
+
 
     // endpoint para atualizar dados do usuario buscando por email
     @PatchMapping("/email/{email}")
