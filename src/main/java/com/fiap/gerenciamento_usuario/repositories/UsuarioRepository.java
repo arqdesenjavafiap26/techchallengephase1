@@ -5,6 +5,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.Optional;
 
 @Repository
@@ -22,5 +23,6 @@ public interface UsuarioRepository extends JpaRepository< UsuarioEntity, Long> {
 
     // buscando usuario pelo login
     Optional<UsuarioEntity> findByLogin(String login);
+    List<UsuarioEntity> findByNomeContainingIgnoreCase(String nome);
 
 }
