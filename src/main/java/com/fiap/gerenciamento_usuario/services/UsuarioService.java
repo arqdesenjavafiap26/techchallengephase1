@@ -158,4 +158,8 @@ public class UsuarioService {
         return mapper.paraUsuarioResponse(usuarioAtualizado);
 
     }
+
+    public List<UsuarioResponse> buscarPorNome(String nome) {
+        return mapper.paraListaUsuarioResponse(repository.findByNomeContainingIgnoreCase(nome.trim()));
+    }
 }
